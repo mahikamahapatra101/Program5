@@ -1,0 +1,114 @@
+5.13 05 Program: Maze Exploration
+Project Overview
+Students will create the back-end of a maze exploration program, using inheritance principles to add different features to different areas of the maze.
+
+Learning Goals
+By completing this assignment, you will:
+
+Get hands-on experience with the object-oriented principle of polymorphism and how it affects program design and execution.
+
+Use the @Override tag to recruit the compiler to verify your intentionally-overridden methods.
+
+Implement a data type in Java with a parent class other than Object, and explain the utility of these constructs.
+Construct two tests to validate the intended inheritance hierarchy and the functionality of class data fields.
+Reminder on Academic Conduct
+All code must be your own. You may discuss ideas and concepts with others, but you must write and understand all code independently.
+
+If you use external help (people, websites, LLMs):
+
+Cite all sources in the Citations section of your file header.
+
+Submit a log.txt file including your full interaction with any LLM (prompts + responses).
+
+Prohibited:
+
+Submitting code or comments you did not write yourself.
+
+Using LLMs to generate or revise your assignment code.
+
+Using help without full citation.
+
+Violations may result in a zero, written reprimand, or further disciplinary action. See https://conduct.students.wisc.edu/academic-misconduct for details.
+
+Other Requirements
+Make sure your code follows the assignment expectations and the course Style Guide.
+Do not use any imports in your instantiable classes.
+Review the detailed Summative grading rubric below before your final submission.
+Part 0: Program Files Overview
+Provided Classes
+MazeRunner.java—a main class which creates a small (3x3) maze and allows a Player to navigate the maze from start to finish.
+Treasure.java—a RuntimeException that represents something other than an error state! TreasureRooms will throw treasure when visited, and the main class loop will catch it and award it to the Player.
+Starter Code
+Room.java—the base class. We've provided data fields, two static methods, and a toString() implementation.
+GoalRoom.java—one of Room's child classes. We've provided everything except the constructor implementation.
+Player.java—a standalone class. We've provided data fields.
+RoomTester.java—the tester class. There are only two (2) tester methods for you to complete this time, though you may add more if you like!
+Files YOU will create:
+That's right, we're going to make YOU create the child class files yourselves! All of these will inherit from the Room class.
+
+TreasureRoom.java
+StartRoom.java
+Part 1: Complete the Room class
+Your implementation tasks:
+
+1a. Implement the public no-argument Room constructor.
+Record that a new Room has been created. All instance fields should have their default values.
+1b. Implement the public Room accessor (getter) methods.
+getNorth(), getSouth(), getEast(), and getWest() return a DIRECT REFERENCE to the Room object (or null) in the requested direction. We will navigate the maze by moving between Room references until we find the goal.
+hasBeenVisited() returns true if the Room has been visited already, and false otherwise.
+1c. Implement the public void Room mutator (setter) methods.
+setNorth(Room), setSouth(Room), setEast(Room), and setWest(Room)all take the provided argument value and assign it directly to the corresponding instance field.
+If the Room argument IS NOT NULL: these methods must also modify the argument Room object's corresponding instance field to point at this Room. For example:
+roomA.setNorth(roomB) → roomA's north is now roomB, AND roomB's south is now roomA.
+roomC.setWest(roomD) → roomC's west is now roomD, AND roomD's east is now roomC.
+Rooms cannot move! If this Room already has a non-null value for its corresponding instance field, or if the non-null Room argument already has a non-null value for its corresponding instance field, throw an IllegalStateException with a descriptive error message. For example:
+roomA.setNorth(roomB) → if either roomA's north or roomB's south are non-null, exception.
+roomC.setWest(roomD) → if either roomC's west or roomD's east are non-null, exception.
+roomA.setNorth(null) → if roomA's north is non-null, exception.
+visit() sets the hasBeenVisited instance field to true. Once this value has been set to true, there is no way to set it back to false.
+1d. Review the provided toString() implementation.
+You'll be overriding toString() in the child classes with a very similar format, so make sure you know how this works!
+
+Part 2: Create and/or complete the derived classes
+Room has three child classes: StartRoom, GoalRoom, and TreasureRoom.
+
+2a. Create TreasureRoom.java
+Add one (1) instance field, a boolean hasTreasure field, which is set to true by default and declared in accordance with good encapsulation practices.
+Override Room's visit() method (be sure to use the @Overridetag). This must still mark the room as having been visited, but ALSO:
+If the TreasureRoom still has its treasure, set the instance field to false and throw a new Treasure object back to the calling method.
+Override Room's toString() method (be sure to use the @Override tag). The String representation must begin with "You find yourself in a treasure room!" and include "You got a new treasure!" if this room still has its treasure. 
+It must ALSO display the possible movement directions and "You suspect you've been here before..." as with Room's toString(). You may copy this code over from Room if you want—but be careful! Room's directional instance fields must remain private. How can you access this data?
+2b. Create StartRoom.java
+Add one (1) static data field, a boolean hasBeenCreated field, which is set to false by default and declared in accordance with good encapsulation practices.
+Add a public static void mutator method reset() to set the hasBeenCreated field back to false. This method should be called at the beginning of every tester method. (Note that this doesn't qualify as "overriding" because the method is static.)
+Create a no-argument constructor which allows this room to be created ONLY if hasBeenCreatedis currently false.
+If hasBeenCreated is currently true, make sure that Room's totalRoomCount does not include this Room and throw an IllegalStateException with a descriptive message.
+Otherwise, simply change hasBeenCreated from false to true.
+Override Room's toString() method (be sure to use the @Override tag). The String representation must begin with "You find yourself in yon dungeon."
+It must ALSO display the possible movement directions and "You suspect you've been here before..." as with Room's toString(). You may copy this code over from Room if you want—but be careful! Room's directional instance fields must remain private. How can you access this data?
+2c. Complete GoalRoom.java
+Complete the no-argument constructor, which allows this room to be created ONLY if hasBeenCreatedis currently false.
+If hasBeenCreated is currently true, make sure that Room's totalRoomCount does not include this Room and throw an IllegalStateException with a descriptive message.
+Otherwise, simply change hasBeenCreated from false to true.
+Part 3: Complete the Player class
+Your implementation tasks:
+
+3a. Implement the public Player constructor.
+This constructor expects a single String parameter, the player's name, and verifies that the name is not null or blank.
+If the name is null or blank, throw an IllegalArgumentException with a descriptive error message.
+3b. Implement the public Player accessor (getter) methods.
+getName() returns the Player's name
+getTreasureCount() returns the current number of Treasure items this player has found
+3c. Implement the public void Player mutator (setter) method.
+findTreasure() adds one (1) to the current treasureCount.
+Part 4: Test (and use!) your classes
+Your implementation tasks:
+
+4a. Complete the RoomTester.testInheritance() tester method.
+Reset all static variables by calling each class' reset() method.
+Create one object of each Room type and verify (using the instanceof operator) that each one inherits properly from the Room class.
+4b. Complete the RoomTester.testStaticFields() tester method.
+Reset all static variables by calling each class' reset() method.
+Create one object of each Room type and verify that Room's totalRoomCount field correctly reflects the total number of Rooms.
+Attempt to create a second StartRoom and GoalRoom and verify that the correct exception is thrown AND Room's totalRoomCount field is unchanged.
+Also, run the maze exploration using MazeRunner.java! If you have implemented all of your classes according to this specification, you should be able to navigate through the maze and collect treasure.
